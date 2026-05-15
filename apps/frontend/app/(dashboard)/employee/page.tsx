@@ -60,7 +60,7 @@ export default function EmployeeDashboardPage() {
               <EmptyState icon={<Plane className="w-5 h-5" />} title="No upcoming trips" description="Submit a travel request to get started." action={<Link href="/employee/trips/new"><Button size="sm" className="gap-2"><Plus className="w-4 h-4" />New Request</Button></Link>} />
             ) : (
               <ul className="divide-y divide-slate-100">
-                {data.upcomingTrips.map((trip: TravelRequest) => (
+                {data.upcomingTrips.map((trip) => (
                   <li key={trip.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-800 truncate">{trip.destinations?.[0]}</p>

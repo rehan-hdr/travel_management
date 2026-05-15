@@ -1,0 +1,72 @@
+import { ApprovalsService } from './approvals.service';
+import { ApprovalActionDto } from './dto/approval-action.dto';
+export declare class ApprovalsController {
+    private service;
+    constructor(service: ApprovalsService);
+    getPending(req: any): Promise<({
+        request: {
+            employee: {
+                id: string;
+                email: string;
+                firstName: string;
+                lastName: string;
+                department: string | null;
+            };
+        } & {
+            id: string;
+            employeeId: string;
+            createdAt: Date;
+            updatedAt: Date;
+            travelType: import(".prisma/client").$Enums.TravelType;
+            tripType: import(".prisma/client").$Enums.TripType;
+            destinations: string[];
+            startDate: Date;
+            endDate: Date;
+            purpose: import(".prisma/client").$Enums.TravelPurpose;
+            purposeDetails: string | null;
+            projectId: string | null;
+            projectName: string | null;
+            costCenter: string | null;
+            travelMode: import(".prisma/client").$Enums.TravelMode;
+            accommodationReq: boolean;
+            hotelCategory: import(".prisma/client").$Enums.HotelCategory | null;
+            estimatedBudget: import("@prisma/client/runtime/library").Decimal;
+            advanceRequired: boolean;
+            passportExpiry: Date | null;
+            visaStatus: string | null;
+            durationDays: number;
+            status: import(".prisma/client").$Enums.RequestStatus;
+            rejectionReason: string | null;
+            changesRequested: string | null;
+        };
+    } & {
+        id: string;
+        createdAt: Date;
+        requestId: string;
+        level: import(".prisma/client").$Enums.ApprovalLevel;
+        action: import(".prisma/client").$Enums.ApprovalAction | null;
+        comments: string | null;
+        actedAt: Date | null;
+        approverId: string;
+    })[]>;
+    act(req: any, id: string, dto: ApprovalActionDto): Promise<{
+        message: string;
+    } | undefined>;
+    getForRequest(requestId: string): Promise<({
+        approver: {
+            id: string;
+            firstName: string;
+            lastName: string;
+            role: import(".prisma/client").$Enums.Role;
+        };
+    } & {
+        id: string;
+        createdAt: Date;
+        requestId: string;
+        level: import(".prisma/client").$Enums.ApprovalLevel;
+        action: import(".prisma/client").$Enums.ApprovalAction | null;
+        comments: string | null;
+        actedAt: Date | null;
+        approverId: string;
+    })[]>;
+}
