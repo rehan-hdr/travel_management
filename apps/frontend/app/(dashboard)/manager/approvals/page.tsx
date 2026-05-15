@@ -37,7 +37,7 @@ interface RequestDetail {
   employee?: { firstName: string; lastName: string; employeeId: string; email?: string; department?: string }
 }
 
-interface PendingApproval extends Approval {
+interface PendingApproval extends Omit<Approval, 'request'> {
   request?: RequestDetail
 }
 

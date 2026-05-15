@@ -89,7 +89,7 @@ export default function EmployeeDashboardPage() {
               <EmptyState icon={<DollarSign className="w-5 h-5" />} title="No expense claims yet" />
             ) : (
               <ul className="divide-y divide-slate-100">
-                {data.recentExpenses.map((claim: ExpenseClaim) => (
+                {data.recentExpenses.map((claim) => (
                   <li key={claim.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-800 truncate">{claim.currency} claim</p>

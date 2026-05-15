@@ -60,7 +60,7 @@ export default function NewTripPage() {
   const [submitting, setSubmitting] = useState(false)
 
   const { register, handleSubmit, control, watch, trigger, formState: { errors } } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       travelType: TravelType.DOMESTIC,
       tripType: TripType.ROUND_TRIP,

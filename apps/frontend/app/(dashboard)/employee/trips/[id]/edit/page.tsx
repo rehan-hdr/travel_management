@@ -59,7 +59,7 @@ export default function EditTripPage() {
   const [changesNote, setChangesNote] = useState<string | undefined>()
 
   const { register, handleSubmit, control, watch, reset, formState: { errors } } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
   })
 
   const accommodationReq = watch('accommodationReq')
